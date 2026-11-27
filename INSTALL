@@ -1,0 +1,65 @@
+INSTALLATION INSTRUCTIONS
+=========================
+
+Requirements
+------------
+- NVIDIA GPU with a recent driver
+- CUDA Toolkit 11 or newer (nvcc with C++17 support)
+- GNU Make
+- Python 3 with Pillow (only needed to convert the dataset)
+- wget and unzip
+
+stb_image.h and stb_image_write.h are header-only libraries. They are
+downloaded into lib/ automatically by data/get_data.sh, so nothing
+needs to be installed for them.
+
+Linux (Ubuntu/Debian) - including the Coursera lab
+---------------------------------------------------
+1. Install tools (skip anything already installed):
+     sudo apt-get install build-essential wget unzip python3-pip
+     pip3 install --user pillow
+   Install the CUDA Toolkit from https://developer.nvidia.com/cuda-downloads
+
+2. Clone the repository:
+     git clone https://github.com/Aryan-prog-sudo/CUDA-Batch-Edge-Detection.git
+     cd CUDA-Batch-Edge-Detection
+
+3. Download the dataset and libraries:
+     bash data/get_data.sh
+
+4. Build and run:
+     bash run.sh
+
+   Or build and run separately:
+     make
+     ./bin/edge_detect.exe --input data/input --output data/output
+
+Windows
+-------
+1. Install Visual Studio (Desktop development with C++) and the
+   CUDA Toolkit.
+2. Recommended: install WSL2 with Ubuntu and follow the Linux steps.
+3. Alternatively, from an "x64 Native Tools Command Prompt":
+     - Download stb_image.h and stb_image_write.h from
+       https://github.com/nothings/stb into lib\
+     - Build:
+         nvcc -O2 -std=c++17 -Ilib src/main.cu -o bin/edge_detect.exe
+     - Put PNG images in data\input\ and run:
+         bin\edge_detect.exe --input data/input --output data/output
+
+macOS
+-----
+CUDA is not supported on recent versions of macOS. Use a Linux
+machine, a cloud GPU instance, or the Coursera lab environment.
+
+Troubleshooting
+---------------
+- "No image files found": run data/get_data.sh first, or place your
+  own .png/.jpg images in data/input/.
+- "stb_image.h: No such file": run data/get_data.sh, or download the
+  stb headers into lib/ manually.
+- If sipi.usc.edu cannot be reached, download
+  https://sipi.usc.edu/database/textures.zip on another machine,
+  copy it to data/raw/, and rerun data/get_data.sh.
+- "Permission denied" on run.sh: run it with "bash run.sh" or
+  "chmod +x run.sh" first.
