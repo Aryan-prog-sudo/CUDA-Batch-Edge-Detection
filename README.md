@@ -63,6 +63,8 @@ Command line arguments:
 - data/output/timings.csv: kernel time for each image
 - data/output/*_edges.png: one edge map for every input image, all
   produced in a single run
+- run_summary_screenshot.png: screenshot of the summary printed at the
+  end of the run on the RTX 5070
 
 ## Results
 GPU: NVIDIA GeForce RTX 5070
