@@ -2,9 +2,10 @@
 
 ## Project Description
 This project performs edge detection on a large batch of images using
-custom CUDA kernels on the GPU. All 155 images of the USC-SIPI Textures
-dataset (130 images of size 512x512 and 25 images of size 1024x1024) are
-processed in a single execution of the program.
+custom CUDA kernels on the GPU. All images from three volumes of the
+USC-SIPI Image Database (Textures, Miscellaneous and Aerials) are
+processed in a single execution of the program. The images range from
+small 256x256 and 512x512 images to large aerial photographs.
 
 Each image goes through two kernels:
 1. Gaussian blur (5x5): smooths the image to reduce noise before edge
@@ -21,7 +22,8 @@ loaded. Kernel time is measured using CUDA events.
 ## Code Organization
 bin/ - Holds the compiled executable edge_detect.exe, built by make.
 
-data/ - Holds get_data.sh, which downloads and converts the dataset.
+data/ - Holds get_data.sh, which downloads the three SIPI volumes and
+converts them to PNG.
 input/ contains the source images and output/ contains the edge maps,
 run_log.txt and timings.csv.
 
@@ -59,11 +61,12 @@ Command line arguments:
 - data/output/run_log.txt: console output of a full run, including the
   GPU name, every image processed and a summary
 - data/output/timings.csv: kernel time for each image
-- data/output/*_edges.png: 155 edge maps produced in a single run
+- data/output/*_edges.png: one edge map for every input image, all
+  produced in a single run
 
 ## Results
-GPU:
-Images processed: 155
+GPU: NVIDIA GeForce RTX 5070
+Images processed:
 Total megapixels:
 Total kernel time (ms):
 Kernel throughput (Mpix/s):
@@ -77,3 +80,7 @@ Wall time including disk I/O (s):
   texture images.
 - The images come in different sizes, so GPU buffers are grown only when
   needed instead of being allocated and freed for every image.
+- The first kernel launch took about 225 ms because of one-time CUDA
+  initialisation, while later images took under 0.1 ms each. A warm-up
+  launch was added before the main loop so this start-up cost is not
+  counted in the per-image timings.

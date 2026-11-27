@@ -58,8 +58,8 @@ Troubleshooting
   own .png/.jpg images in data/input/.
 - "stb_image.h: No such file": run data/get_data.sh, or download the
   stb headers into lib/ manually.
-- If sipi.usc.edu cannot be reached, download
-  https://sipi.usc.edu/database/textures.zip on another machine,
-  copy it to data/raw/, and rerun data/get_data.sh.
+- If sipi.usc.edu cannot be reached, download textures.zip, misc.zip
+  and aerials.zip from https://sipi.usc.edu/database/ on another
+  machine, copy them to data/raw/, and rerun data/get_data.sh.
 - "Permission denied" on run.sh: run it with "bash run.sh" or
   "chmod +x run.sh" first.

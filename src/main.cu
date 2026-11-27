@@ -174,6 +174,11 @@ int main(int argc, char** argv){
     int Processed = 0;
     long long TotalPixels = 0;
     float TotalKernel_ms = 0.0f;
+    //Warm-up launch so one-time CUDA setup is not counted in the timings
+    GaussianBlurKernel<<<1, 1>>>(nullptr, nullptr, 0, 0);
+    SobelKernel<<<1, 1>>>(nullptr, nullptr, 0, 0, 0);
+    CheckCuda(cudaDeviceSynchronize(), "Warm-up");
+
     auto WallStart = chrono::steady_clock::now();
 
     for(size_t i=0;i<ImageFiles.size();i++){

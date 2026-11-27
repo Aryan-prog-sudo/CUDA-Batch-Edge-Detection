@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-#Downloads the USC-SIPI Textures volume (155 images) and converts the
-#TIFF files to PNG in data/input/. Run from the repository root.
+#Downloads the USC-SIPI Textures, Miscellaneous and Aerials volumes and
+#converts the TIFF files to PNG in data/input/. Run from the repository root.
 set -euo pipefail
 
 mkdir -p data/raw data/input lib
@@ -12,11 +12,13 @@ for f in stb_image.h stb_image_write.h; do
   fi
 done
 
-#Dataset
-if [ ! -f data/raw/textures.zip ]; then
-  wget -O data/raw/textures.zip https://sipi.usc.edu/database/textures.zip
-fi
-unzip -oq data/raw/textures.zip -d data/raw
+#Datasets: textures, miscellaneous and aerials volumes
+for vol in textures misc aerials; do
+  if [ ! -f "data/raw/$vol.zip" ]; then
+    wget -O "data/raw/$vol.zip" "https://sipi.usc.edu/database/$vol.zip"
+  fi
+  unzip -oq "data/raw/$vol.zip" -d data/raw
+done
 
 #TIFF -> PNG (stb cannot read TIFF)
 python3 -c "import PIL" 2>/dev/null || pip3 install --user pillow
